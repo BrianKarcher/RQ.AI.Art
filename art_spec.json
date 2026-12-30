@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "observed_reference_baseline_with_explicit_unknowns",
+  "source_of_truth": "References/",
+  "references_read_only": true,
+  "final_requires_explicit_approval": true,
+  "perspective": {
+    "summary": "Raised oblique/top-down RPG presentation is supported by the town sheets and gameplay screenshot.",
+    "exact_projection": "unknown",
+    "observations": ["Town assets show roof/top surfaces and front/side faces.", "Gameplay screenshot places characters on a textured ground plane."]
+  },
+  "pixel_rendering": {
+    "hard_edged_clusters": "observed",
+    "unintended_antialiasing": "avoid",
+    "palette_limit": "none established; do not impose one",
+    "color_richness": "high and category dependent",
+    "resampling": "do not resize original art; generated policy requires asset-specific dimensions"
+  },
+  "outlines": {"color": "tinted/material-specific observed", "thickness": "variable; no global width established", "uniform_black_outline": false},
+  "shading": {"style": "clustered, material-specific highlights and shadows", "light_direction": "asset-specific or unknown", "smooth_gradients": "not observed as a style target; avoid"},
+  "transparency": {"character_pngs": "binary alpha in measured examples", "environment_pngs": "partial-alpha pixels observed", "scene_jpeg": "opaque; not an export convention"},
+  "animation": {"universal_frame_dimensions": false, "timing": "unknown", "layout": "asset-specific; see asset_dimensions.json"},
+  "profiles": {
+    "characters": "compact forms with rich cluster shading; category-specific canvas and frame size",
+    "bosses": "larger, distinctive silhouettes; high color and detail; use boss references",
+    "environment": "dense material textures, composite atlas elements, irregular forms",
+    "buildings": "oblique roof plus front/side surfaces; distinct daylight/night/burning variants",
+    "npc": "unknown: no clearly identified source",
+    "items_weapons_effects": "unknown: no clearly identified source"
+  },
+  "unity": {"project_found": false, "version": "unknown", "ppu": "unknown", "filter": "unknown", "sorting": "unknown", "tilemap": "unknown"},
+  "permanent_rules": [
+    "References are read-only; generation and processing go to Staging.",
+    "Never promote automatically to Final or replace approved files without explicit authorization.",
+    "Select multiple relevant references from the same category where possible.",
+    "Do not substitute generic SNES/Zelda pixel art for the measured source style.",
+    "Do not impose arbitrary palette limits or uniform black outlines.",
+    "Preserve category-specific detail, dimensions, transparency, and frame alignment.",
+    "Never claim an image provider was invoked unless it was actually invoked.",
+    "Mark unverified dimensions and engine conventions as unknown."
+  ]
+}

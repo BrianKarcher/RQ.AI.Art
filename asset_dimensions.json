@@ -1,0 +1,15 @@
+{
+  "status": "source_canvas_dimensions_measured; frame_cells_are_visual_hypotheses",
+  "assets": {
+    "Bog-bird_lift.png": {"canvas": [768, 105], "frame_hypothesis": {"count": 4, "size": [192, 105], "confidence": "visual estimate"}},
+    "Forest Tileset.png": {"canvas": [608, 368], "frame_hypothesis": null},
+    "Forest Town Night and Burning Tileset.png": {"canvas": [1008, 688], "frame_hypothesis": null},
+    "Forest Town Tileset.png": {"canvas": [384, 400], "frame_hypothesis": null},
+    "Maim_run_d.png": {"canvas": [1068, 82], "frame_hypothesis": {"count": 12, "size": [89, 82], "confidence": "visual estimate"}},
+    "Monsieur Maim stage.jpg": {"canvas": [384, 216], "frame_hypothesis": null},
+    "Rolan_horizontal_running-animation_NEW.png": {"canvas": [162, 34], "frame_hypothesis": {"count": 6, "size": [27, 34], "confidence": "visual estimate"}},
+    "Soldier_attack_r.png": {"canvas": [708, 34], "frame_hypothesis": {"count": 12, "size": [59, 34], "confidence": "visual estimate"}}
+  },
+  "universal_tile_size": "unknown",
+  "unity_import_rectangles": "unknown"
+}

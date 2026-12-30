@@ -1,0 +1,12 @@
+{
+  "status": "proposal_not_observed_original_convention",
+  "staging_session": "Staging/<category>/<YYYYMMDD-HHMMSS>_<slug>/",
+  "files": {
+    "raw": "<slug>__raw__<provider>__<variant>.<ext>",
+    "processed": "<slug>__processed__vNN.png",
+    "preview": "<slug>__preview__vNN.gif",
+    "qa": "<slug>__qa__vNN.json",
+    "request_record": "request.json"
+  },
+  "rules": ["Preserve source reference filenames.", "Do not overwrite an existing staging file; use a new version/session.", "Keep provider and prompt details in request.json.", "Do not write into Final without explicit approval."]
+}

@@ -1,0 +1,14 @@
+{
+  "generated_from": "References/ (recursive)",
+  "image_count": 8,
+  "entries": [
+    {"path":"Bog-bird_lift.png","category":["bosses","animations"],"dimensions":[768,105],"format":"PNG","decoded_pixel_mode":"32bpp ARGB","unique_rgb":71,"alpha":{"fully_transparent":44213,"partial":0,"opaque":36427},"layout_hypothesis":"4 horizontal frames, 192x105 each","profile":"boss"},
+    {"path":"Forest Tileset.png","category":["terrain","tilesets","vegetation","environmental objects"],"dimensions":[608,368],"format":"PNG","decoded_pixel_mode":"32bpp ARGB","unique_rgb":11294,"alpha":{"fully_transparent":124228,"partial":2568,"opaque":96948},"layout_hypothesis":"composite atlas; cells unknown","profile":"environment/forest"},
+    {"path":"Forest Town Night and Burning Tileset.png","category":["buildings","tilesets","environmental objects"],"dimensions":[1008,688],"format":"PNG","decoded_pixel_mode":"32bpp ARGB","unique_rgb":62227,"alpha":{"fully_transparent":329607,"partial":6636,"opaque":357261},"layout_hypothesis":"composite atlas with night/burning variants; cells unknown","profile":"environment/town-night-burning"},
+    {"path":"Forest Town Tileset.png","category":["buildings","tilesets","environmental objects"],"dimensions":[384,400],"format":"PNG","decoded_pixel_mode":"32bpp ARGB","unique_rgb":13677,"alpha":{"fully_transparent":39291,"partial":203,"opaque":114106},"layout_hypothesis":"composite building/shop atlas; cells unknown","profile":"environment/town"},
+    {"path":"Maim_run_d.png","category":["bosses","animations"],"dimensions":[1068,82],"format":"PNG","decoded_pixel_mode":"32bpp ARGB","unique_rgb":255,"alpha":{"fully_transparent":52591,"partial":0,"opaque":34985},"layout_hypothesis":"12 horizontal frames, 89x82 each (visual estimate)","profile":"boss"},
+    {"path":"Monsieur Maim stage.jpg","category":["scene","terrain","bosses","characters"],"dimensions":[384,216],"format":"JPEG","decoded_pixel_mode":"24bpp RGB","unique_rgb":13121,"alpha":{"fully_transparent":0,"partial":0,"opaque":82944},"layout_hypothesis":"flattened gameplay screenshot","profile":"scene/environment"},
+    {"path":"Rolan_horizontal_running-animation_NEW.png","category":["characters","animations"],"dimensions":[162,34],"format":"PNG","decoded_pixel_mode":"32bpp ARGB","unique_rgb":451,"alpha":{"fully_transparent":3129,"partial":0,"opaque":2379},"layout_hypothesis":"6 horizontal frames, 27x34 each (visual estimate)","profile":"player/hero"},
+    {"path":"Soldier_attack_r.png","category":["enemies","animations"],"dimensions":[708,34],"format":"PNG","decoded_pixel_mode":"32bpp ARGB","unique_rgb":486,"alpha":{"fully_transparent":15541,"partial":0,"opaque":8531},"layout_hypothesis":"12 horizontal frames, 59x34 each (visual estimate)","profile":"regular-enemy"}
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Game Reference Browser</title>
+  <style>
+    :root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;background:#15171b;color:#eee}
+    body{max-width:1200px;margin:2rem auto;padding:0 1rem}h1{margin-bottom:.2rem}p{color:#bbc0c9}
+    #filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.4rem 0}button{background:#282c34;color:#fff;border:1px solid #555;border-radius:5px;padding:.45rem .75rem;cursor:pointer}button[aria-pressed=true]{background:#7053a6}
+    #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}.card{background:#202329;border:1px solid #383d46;border-radius:8px;overflow:hidden}.thumb{height:210px;background-color:#2d3038;background-image:linear-gradient(45deg,#3b3e46 25%,transparent 25%),linear-gradient(-45deg,#3b3e46 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#3b3e46 75%),linear-gradient(-45deg,transparent 75%,#3b3e46 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;display:grid;place-items:center}.thumb img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated}.info{padding:.8rem}.info h2{font-size:1rem;margin:0 0 .4rem}.tags{color:#c6a5ff;font-size:.83rem}.meta{font-size:.87rem;color:#c0c3ca;white-space:pre-line}.open{display:inline-block;margin-top:.5rem;color:#9cc9ff}
+  </style>
+</head>
+<body>
+  <h1>Game Reference Browser</h1>
+  <p>Original references are opened from <code>References/</code> and are never changed. Filter by measured/inferred category; estimates are labeled in the catalog.</p>
+  <div id="filters" aria-label="Filter by category"></div>
+  <main id="grid"></main>
+  <script>
+    const entries = [
+      {file:"Bog-bird_lift.png",dims:"768 × 105",format:"PNG",alpha:"44,213 transparent · 0 partial · 36,427 opaque",colors:71,cats:["Bosses","Animations"],profile:"boss",layout:"4 horizontal frames, approx. 192 × 105 (visual estimate)"},
+      {file:"Forest Tileset.png",dims:"608 × 368",format:"PNG",alpha:"124,228 transparent · 2,568 partial · 96,948 opaque",colors:11294,cats:["Terrain","Tilesets","Vegetation","Environmental objects"],profile:"environment/forest",layout:"Composite atlas; cell grid unknown"},
+      {file:"Forest Town Night and Burning Tileset.png",dims:"1008 × 688",format:"PNG",alpha:"329,607 transparent · 6,636 partial · 357,261 opaque",colors:62227,cats:["Buildings","Tilesets","Environmental objects"],profile:"environment/town-night-burning",layout:"Composite atlas; cell grid unknown"},
+      {file:"Forest Town Tileset.png",dims:"384 × 400",format:"PNG",alpha:"39,291 transparent · 203 partial · 114,106 opaque",colors:13677,cats:["Buildings","Tilesets","Environmental objects"],profile:"environment/town",layout:"Composite atlas; cell grid unknown"},
+      {file:"Maim_run_d.png",dims:"1068 × 82",format:"PNG",alpha:"52,591 transparent · 0 partial · 34,985 opaque",colors:255,cats:["Bosses","Animations"],profile:"boss",layout:"12 horizontal frames, approx. 89 × 82 (visual estimate)"},
+      {file:"Monsieur Maim stage.jpg",dims:"384 × 216",format:"JPEG",alpha:"No alpha channel",colors:13121,cats:["Scene","Terrain","Bosses","Characters"],profile:"scene/environment",layout:"Flattened gameplay screenshot"},
+      {file:"Rolan_horizontal_running-animation_NEW.png",dims:"162 × 34",format:"PNG",alpha:"3,129 transparent · 0 partial · 2,379 opaque",colors:451,cats:["Characters","Animations"],profile:"player/hero",layout:"6 horizontal frames, approx. 27 × 34 (visual estimate)"},
+      {file:"Soldier_attack_r.png",dims:"708 × 34",format:"PNG",alpha:"15,541 transparent · 0 partial · 8,531 opaque",colors:486,cats:["Enemies","Animations"],profile:"regular-enemy",layout:"12 horizontal frames, approx. 59 × 34 (visual estimate)"}
+    ];
+    const categories=["All",...new Set(entries.flatMap(e=>e.cats))]; const filters=document.querySelector('#filters'),grid=document.querySelector('#grid');
+    function render(filter){grid.replaceChildren();entries.filter(e=>filter==='All'||e.cats.includes(filter)).forEach(e=>{const c=document.createElement('article');c.className='card';const link=document.createElement('a');link.href='../References/'+encodeURIComponent(e.file);link.target='_blank';link.rel='noopener';link.className='thumb';const img=document.createElement('img');img.src=link.href;img.alt=e.file;link.append(img);const info=document.createElement('div');info.className='info';info.innerHTML=`<h2></h2><div class="tags"></div><div class="meta"></div>`;info.querySelector('h2').textContent=e.file;info.querySelector('.tags').textContent=e.cats.join(' · ');info.querySelector('.meta').textContent=`${e.dims} · ${e.format}\n${e.alpha}\n${e.colors.toLocaleString()} unique RGB values\nProfile: ${e.profile}\n${e.layout}`;const open=document.createElement('a');open.href=link.href;open.target='_blank';open.rel='noopener';open.className='open';open.textContent='Open original';info.append(open);c.append(link,info);grid.append(c)})}
+    categories.forEach(cat=>{const b=document.createElement('button');b.textContent=cat;b.setAttribute('aria-pressed',cat==='All');b.onclick=()=>{filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');render(cat)};filters.append(b)});render('All');
+  </script>
+</body>
+</html>
