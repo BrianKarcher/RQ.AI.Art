@@ -1,0 +1,110 @@
+{
+  "provider": "PixelLab",
+  "endpoint": "/v2/create-image-pro-flash",
+  "job_id": "7efbc84e-f3df-4cf1-82f8-92b84c6c3cfc",
+  "requested_output_count": 1,
+  "started_utc": "2027-01-01T06:42:07.481214+00:00",
+  "request": {
+    "description": "Create one full-body, front-facing pixel-art sprite of Mortimer in an upright combat-ready stance. Use the reference only for Mortimer's face, helmet, armor design, colors, and shading; do not copy its crouched recovery pose. Give him a tall olive-green crested helmet with dark side guards, a clearly visible bright cyan faceplate, dark plum-charcoal torso armor, segmented moss-green and olive shoulder and limb armor, and cool blue-gray metal accents. Keep the face and helmet clearly readable from the front, with compact proportions, crisp dark pixel outlines, and deliberate shaded clusters. Transparent background. One sprite only.",
+    "image_size": {
+      "width": 32,
+      "height": 40
+    },
+    "no_background": true,
+    "style_options": {
+      "color_palette": true,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "seed": 41,
+    "style_image": {
+      "path": "E:\\OneDrive\\Work\\Secret Project 3D\\AI creations\\References\\Mortimer_Unshielded_Tombstone stun recovery_side.png",
+      "sha256": "63a0f3ac1a81b7dc3428ddf61eafcb92b916756ac0c322037e480764d61a51e7",
+      "crop_box_xywh": [
+        559,
+        0,
+        29,
+        37
+      ],
+      "size": {
+        "width": 29,
+        "height": 37
+      },
+      "usage_description": "Use this single near-front Mortimer frame for facial, helmet, armor, color, and shading design only. Do not copy its recovery pose."
+    }
+  },
+  "initial_response": {
+    "usage": null,
+    "background_job_id": "7efbc84e-f3df-4cf1-82f8-92b84c6c3cfc",
+    "image_id": "c645fe7b-c41a-5726-9f19-e7e85da95f93",
+    "source_image_id": "c645fe7b-c41a-5726-9f19-e7e85da95f93",
+    "status": "processing",
+    "output_count": 1,
+    "image_size": {
+      "width": 32,
+      "height": 40
+    },
+    "estimated_generations": 5,
+    "pricing_provisional": true
+  },
+  "finished_utc": "2027-01-01T06:42:43.904053+00:00",
+  "last_response": {
+    "usage": {
+      "type": "generations",
+      "generations": 5.0
+    },
+    "id": "7efbc84e-f3df-4cf1-82f8-92b84c6c3cfc",
+    "status": "completed",
+    "created_at": "2027-01-01T06:42:06.613864+00:00",
+    "last_response": {
+      "seed": 41,
+      "type": "message_done",
+      "model": "pro_flash",
+      "width": 32,
+      "action": "Removing background",
+      "height": 40,
+      "images": [
+        {
+          "type": "base64",
+          "width": 32,
+          "base64": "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",
+          "height": 40
+        }
+      ],
+      "prompt": "Create one full-body, front-facing pixel-art sprite of Mortimer in an upright combat-ready stance. Use the reference only for Mortimer's face, helmet, armor design, colors, and shading; do not copy its crouched recovery pose. Give him a tall olive-green crested helmet with dark side guards, a clearly visible bright cyan faceplate, dark plum-charcoal torso armor, segmented moss-green and olive shoulder and limb armor, and cool blue-gray metal accents. Keep the face and helmet clearly readable from the front, with compact proportions, crisp dark pixel outlines, and deliberate shaded clusters. Transparent background. One sprite only.",
+      "status": "completed",
+      "asset_id": "c645fe7b-c41a-5726-9f19-e7e85da95f93",
+      "image_id": "c645fe7b-c41a-5726-9f19-e7e85da95f93",
+      "job_kind": "creator-image",
+      "progress": 1.0,
+      "image_url": "https://s3.eu-central-003.backblazeb2.com/pixellab-generations/production/creator/940b1d32-13d6-4c57-9abc-ea9ac0d38293/c645fe7b-c41a-5726-9f19-e7e85da95f93/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0037e6521c1d7c20000000001%2F20270101%2Feu-west-1%2Fs3%2Faws4_request&X-Amz-Date=20270101T064238Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=45ffff6a9650bbe501a25628e58fb7912d7643f0c7bbcb43586cb1ed7368dca3",
+      "billing_usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 5
+      },
+      "generation_id": "1d72456c-0141-4a92-9e8c-462b819326f4",
+      "billing_charged": true,
+      "source_image_id": "c645fe7b-c41a-5726-9f19-e7e85da95f93",
+      "creator_image_saved": true,
+      "generation_started_at": "2027-01-01T06:42:06.645736+00:00"
+    }
+  },
+  "actual_output_count": 1,
+  "outputs": [
+    {
+      "path": "asset__raw__pixellab__01.png",
+      "sha256": "fdd49ae9ce546e5e79cd381f1f68f72ade7659dad9f9b7b638e97bed157068f5"
+    }
+  ],
+  "usage": {
+    "type": "generations",
+    "generations": 5.0
+  },
+  "human_review": {
+    "status": "rejected",
+    "reviewer": "user",
+    "notes": "Washed-out and blurry compared with the reference; pixel edges and clusters are not crisp. Not usable."
+  }
+}

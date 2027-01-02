@@ -1,0 +1,5 @@
+Mortimer concept art v2 — user review
+
+Decision: accepted
+
+The user said this revision was better and asked to make it final. The approved direction is the compact squat silhouette, single cyan eye lens, and exaggerated villainous helmet brow and shoulder armor. The raw provider output is preserved as asset__raw__openai__01.png.

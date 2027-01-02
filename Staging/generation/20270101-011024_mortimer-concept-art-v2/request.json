@@ -1,0 +1,45 @@
+{
+  "provider": "OpenAI",
+  "model": "gpt-image-2.6-sunburst",
+  "endpoint": "POST /v1/images/edits",
+  "requested_output_count": 1,
+  "finished_utc": "2027-01-01T09:10:24.9629378+00:00",
+  "request": {
+    "prompt": "Create a polished 2D full-body concept illustration of Mortimer, using the two provided Mortimer sprite sheets as strict visual references for his identity, helmet, face, armor, colors, and sword. Show him standing in a calm but threatening ready pose, facing three-quarter toward the viewer, sword angled down at his side. Keep Mortimer short, squat, and compact like the sprites: a large helmet and broad upper silhouette over a small, sturdy body, with slightly hunched posture and short powerful limbs. His face is completely covered by a dark blue-gray mask with no visible skin, nose, or mouth; show only one small, bright cyan glowing eye lens on one side. Do not turn it into a wide visor or give him two visible eyes. Preserve the olive green and muted gold helmet plates, slate blue-gray helmet panel, deep navy and violet armor, and narrow silver-blue blade from the references. Exaggerate a few villainous features while keeping the armor recognizable: a heavy overhanging helmet brow that hides the eye in shadow, one larger angular shoulder plate, and a sharp, deliberate silhouette. Clean detailed hand-painted concept art with crisp shapes and readable materials, plain light neutral background, entire character visible, one character only, no action effects, no text, no labels, no watermark. Finished 2D game character concept art, not pixel art, not a 3D render, not a small sprite.",
+    "size": {
+      "width": 1536,
+      "height": 1024
+    },
+    "quality": "high",
+    "references": [
+      {
+        "path": "References/Mortimer_Unshielded_dive_side.png",
+        "sha256": "2576c43ad74c6e99b98a9d613a0c6dfab2af68155a6c73a3f7f1750a79f31b41",
+        "role": "Mortimer identity, armor, and sword reference"
+      },
+      {
+        "path": "References/Mortimer_Unshielded_Tombstone stun recovery_side.png",
+        "sha256": "63a0f3ac1a81b7dc3428ddf61eafcb92b916756ac0c322037e480764d61a51e7",
+        "role": "Mortimer helmet, face, armor, and color reference"
+      }
+    ]
+  },
+  "response": {
+    "status": "completed",
+    "usage": null,
+    "note": "The generation CLI did not expose a request ID or usage record."
+  },
+  "outputs": [
+    {
+      "path": "asset__raw__openai__01.png",
+      "sha256": "34ed938f13127c9be91ffff603153093485d2fe9e633ebeaf91880ff57dfb29a"
+    }
+  ],
+  "human_review": {
+    "decision": "accepted",
+    "reviewer": "user",
+    "notes": "The user said this revision was better and asked to make it final. The approved direction is the compact squat silhouette, single cyan eye lens, and exaggerated villainous helmet brow and shoulder armor."
+  },
+  "review_preview": "review.png",
+  "approved_final": "Final/Mortimer_ConceptArt_v01.png"
+}

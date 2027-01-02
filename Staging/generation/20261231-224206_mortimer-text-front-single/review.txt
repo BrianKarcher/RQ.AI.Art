@@ -1,0 +1,7 @@
+﻿Mortimer front sprite pilot — review
+
+Status: Rejected
+
+The image looks washed out and blurry compared with the reference. Its pixel edges and color clusters are not crisp enough, and the result is not usable.
+
+The pilot also misses Mortimer's helmet and face design. Do not use this image as an approved asset.

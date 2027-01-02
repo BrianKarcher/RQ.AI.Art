@@ -1,6 +1,6 @@
 {
   "generated_from": "References/ (recursive)",
-  "image_count": 8,
+  "image_count": 11,
   "entries": [
     {
       "path": "Bog-bird_lift.png",
@@ -138,6 +138,54 @@
       },
       "layout_hypothesis": "flattened gameplay screenshot",
       "profile": "scene/environment",
+      "animated_frames": 1
+    },
+    {
+      "path": "Mortimer-Sprite.png",
+      "dimensions": [
+        42,
+        37
+      ],
+      "format": "PNG",
+      "decoded_pixel_mode": "RGBA",
+      "unique_rgb": 177,
+      "alpha": {
+        "fully_transparent": 906,
+        "partial": 0,
+        "opaque": 648
+      },
+      "animated_frames": 1
+    },
+    {
+      "path": "Mortimer_Unshielded_dive_side.png",
+      "dimensions": [
+        448,
+        47
+      ],
+      "format": "PNG",
+      "decoded_pixel_mode": "RGBA",
+      "unique_rgb": 621,
+      "alpha": {
+        "fully_transparent": 15486,
+        "partial": 0,
+        "opaque": 5570
+      },
+      "animated_frames": 1
+    },
+    {
+      "path": "Mortimer_Unshielded_Tombstone stun recovery_side.png",
+      "dimensions": [
+        588,
+        37
+      ],
+      "format": "PNG",
+      "decoded_pixel_mode": "RGBA",
+      "unique_rgb": 372,
+      "alpha": {
+        "fully_transparent": 12842,
+        "partial": 0,
+        "opaque": 8914
+      },
       "animated_frames": 1
     },
     {

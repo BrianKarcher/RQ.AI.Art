@@ -1,0 +1,62 @@
+{
+  "provider": "PixelLab",
+  "endpoint": "/v2/edit-image",
+  "job_id": "b2c8acc3-b83e-49ce-b812-7dfb88ceaacb",
+  "started_utc": "2027-01-01T05:58:07.114696+00:00",
+  "finished_utc": "2027-01-01T05:58:13.809568+00:00",
+  "request": {
+    "image_size": {
+      "width": 43,
+      "height": 96
+    },
+    "description": "Color this existing black-and-white Mortimer boss sprite. Preserve the exact pose, silhouette, composition, proportions, weapon shapes, and all black outline and interior linework. Fill only the white interior regions with Mortimer colors guided by the color reference: olive and moss green armor, deep plum and charcoal shadows, restrained yellow-green highlights, and cool blue-gray metal. Keep transparent pixels transparent. Do not add, remove, move, or redraw any pixels or features.",
+    "width": 43,
+    "height": 96,
+    "seed": 31,
+    "no_background": true
+  },
+  "references": [
+    {
+      "role": "outline/source sprite frame",
+      "path": "E:\\OneDrive\\Work\\Secret Project 3D\\AI creations\\References\\Mortimer_Unshielded_Flurry attack_front.png",
+      "sha256": "95a319d7ef988ea3d4c23c6506bba3192c843ce984c871d7f3391b6633f48077",
+      "crop_box_xywh": [
+        0,
+        0,
+        43,
+        96
+      ]
+    },
+    {
+      "role": "color reference",
+      "path": "E:\\OneDrive\\Work\\Secret Project 3D\\AI creations\\References\\Mortimer_Unshielded_dive_side.png",
+      "sha256": "2576c43ad74c6e99b98a9d613a0c6dfab2af68155a6c73a3f7f1750a79f31b41",
+      "crop_box_xywh": [
+        0,
+        0,
+        56,
+        47
+      ]
+    }
+  ],
+  "initial_response": {
+    "usage": null,
+    "background_job_id": "b2c8acc3-b83e-49ce-b812-7dfb88ceaacb",
+    "status": "processing"
+  },
+  "last_response": {
+    "usage": {
+      "type": "usd",
+      "usd": 0.0
+    },
+    "id": "b2c8acc3-b83e-49ce-b812-7dfb88ceaacb",
+    "status": "failed",
+    "created_at": "2027-01-01T05:58:05.853196+00:00",
+    "last_response": {
+      "type": "error",
+      "error": "Generation failed: Expected image of size 64x64 but got another size. Got 10528 RGBA bytes, need 16384.",
+      "detail": "Generation failed: Expected image of size 64x64 but got another size. Got 10528 RGBA bytes, need 16384."
+    }
+  },
+  "error": "Provider job failed"
+}

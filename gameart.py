@@ -161,7 +161,27 @@ def plan(request: str) -> dict:
     return {"request": request, "requested_categories": sorted(requested), "selected_references": [item[1]["path"] for item in scored[:6]], "provider": "PixelLab adapter available; credentials required", "generated": False}
 
 
-def generate_asset(prompt: str, size: tuple[int, int], refs: list[Path], boxes: list[str], slug: str, seed: int | None, style: str | None) -> list[Path]:
+def load_entity_palette_file(path: Path) -> tuple[dict, str]:
+    candidate = path if path.is_absolute() else ROOT / path
+    checked = safe_under(candidate, STAGING / "palettes")
+    data = json.loads(checked.read_text(encoding="utf-8"))
+    entity = data.get("entity")
+    if not isinstance(entity, str) or not entity.strip():
+        raise ValueError(f"Palette file must identify exactly one entity in its 'entity' field: {checked}")
+    filename_entity = re.sub(r"[^a-z0-9]+", "-", checked.stem.lower()).strip("-")
+    declared_entity = re.sub(r"[^a-z0-9]+", "-", entity.lower()).strip("-")
+    if filename_entity != declared_entity:
+        raise ValueError(f"Palette filename must match its entity ({entity}); expected {declared_entity}.json: {checked}")
+    colors = data.get("colors")
+    if not isinstance(colors, list) or not 2 <= len(colors) <= 256 or any(not isinstance(color, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", color) for color in colors):
+        raise ValueError(f"Palette file must contain 2-256 six-digit hex colors: {checked}")
+    target = {"entity": entity, "name": data.get("name", f"{entity} reference palette"), "colors": colors, "extraction": data.get("extraction", "User-defined entity palette")}
+    if "max_colors" in data:
+        target["max_colors"] = data["max_colors"]
+    return target, checked.relative_to(ROOT).as_posix()
+
+
+def generate_asset(prompt: str, size: tuple[int, int], refs: list[Path], boxes: list[str], slug: str, palette_file: Path, seed: int | None, style: str | None, output_count: int = 1) -> list[Path]:
     from providers.pixellab import generate as provider_generate
     normalized = re.sub(r"[^a-z0-9]+", "-", slug.lower()).strip("-")
     if not normalized: raise ValueError("Session slug must contain letters or digits")
@@ -174,9 +194,33 @@ def generate_asset(prompt: str, size: tuple[int, int], refs: list[Path], boxes: 
             try: parsed_boxes.append(tuple(int(x) for x in value.split(",")))
             except ValueError as exc: raise ValueError("Crop format is x,y,width,height") from exc
             if len(parsed_boxes[-1]) != 4: raise ValueError("Crop format is x,y,width,height")
+    target_palette, palette_source = load_entity_palette_file(palette_file)
     from datetime import datetime
     session = STAGING / "generation" / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}_{normalized}"
-    return provider_generate(prompt=prompt, size=size, references=checked_refs, out_dir=session, seed=seed, style_description=style, reference_boxes=parsed_boxes or None)
+    return provider_generate(prompt=prompt, size=size, references=checked_refs, out_dir=session, target_palette=target_palette, palette_source=palette_source, seed=seed, style_description=style, reference_boxes=parsed_boxes or None, requested_outputs=output_count)
+
+
+def generate_single_asset(prompt: str, size: tuple[int, int], reference: Path, slug: str, palette_file: Path, reference_box: str | None = None) -> Path:
+    from providers.pixellab import generate_single_pro_flash
+    normalized = re.sub(r"[^a-z0-9]+", "-", slug.lower()).strip("-")
+    if not normalized: raise ValueError("Session slug must contain letters or digits")
+    candidate = reference if reference.is_absolute() else ROOT / reference
+    try:
+        checked_ref = safe_under(candidate, REFERENCES)
+    except ValueError:
+        checked_ref = safe_under(candidate, STAGING)
+    parsed_box = None
+    if reference_box and reference_box.lower() != "none":
+        try:
+            parsed_box = tuple(int(x) for x in reference_box.split(","))
+        except ValueError as exc:
+            raise ValueError("Crop format is x,y,width,height") from exc
+        if len(parsed_box) != 4:
+            raise ValueError("Crop format is x,y,width,height")
+    target_palette, palette_source = load_entity_palette_file(palette_file)
+    from datetime import datetime
+    session = STAGING / "generation" / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}_{normalized}"
+    return generate_single_pro_flash(prompt=prompt, size=size, reference=checked_ref, out_dir=session, target_palette=target_palette, palette_source=palette_source, reference_box=parsed_box)
 
 
 def approve(source: Path, name: str) -> None:
@@ -197,7 +241,8 @@ def main() -> None:
     p = sub.add_parser("preview", help="Make enlarged GIF preview of frame grid"); p.add_argument("image", type=Path); p.add_argument("--frame-size", nargs=2, type=int, required=True); p.add_argument("--out", type=Path, required=True); p.add_argument("--duration", type=int, default=100)
     s = sub.add_parser("scene", help="Compose staged assets side-by-side for scale/color review"); s.add_argument("images", nargs="+", type=Path); s.add_argument("--out", type=Path, required=True)
     pl = sub.add_parser("plan", help="Find matching references; does not generate artwork"); pl.add_argument("request")
-    g = sub.add_parser("generate", help="Generate raw PixelLab output in a new Staging session"); g.add_argument("--prompt", required=True); g.add_argument("--size", nargs=2, type=int, required=True); g.add_argument("--ref", action="append", required=True, type=Path, help="Relevant path inside References; repeat up to four times"); g.add_argument("--ref-box", action="append", default=[], help="Optional corresponding crop as x,y,width,height, or none; repeat once per --ref"); g.add_argument("--slug", required=True); g.add_argument("--seed", type=int); g.add_argument("--style", help="Additional style direction; do not impose a restricted palette")
+    g = sub.add_parser("generate", help="Generate raw PixelLab output in a new Staging session"); g.add_argument("--prompt", required=True); g.add_argument("--size", nargs=2, type=int, required=True); g.add_argument("--ref", action="append", required=True, type=Path, help="Relevant path inside References; repeat up to four times"); g.add_argument("--ref-box", action="append", default=[], help="Optional corresponding crop as x,y,width,height, or none; repeat once per --ref"); g.add_argument("--palette-file", required=True, type=Path, help="Entity palette JSON inside Staging/palettes"); g.add_argument("--slug", required=True); g.add_argument("--seed", type=int); g.add_argument("--count", type=int, default=1, help="Requested number of images; abort before the provider request if the endpoint's fixed batch count differs"); g.add_argument("--style", help="Additional style direction; do not impose a restricted palette")
+    one = sub.add_parser("generate-single", help="Generate exactly one PixelLab Pro Flash image in a new Staging session"); one.add_argument("--prompt", required=True); one.add_argument("--size", nargs=2, type=int, required=True); one.add_argument("--ref", required=True, type=Path, help="One style reference inside References or Staging"); one.add_argument("--ref-box", help="Optional crop as x,y,width,height, or none; crop must fit within PixelLab's canvas and 512px limits"); one.add_argument("--palette-file", required=True, type=Path, help="Entity palette JSON inside Staging/palettes"); one.add_argument("--slug", required=True)
     a = sub.add_parser("approve", help="Explicitly copy one staged PNG to Final without overwrite"); a.add_argument("image", type=Path); a.add_argument("--name", required=True)
     args = parser.parse_args()
     try:
@@ -210,7 +255,8 @@ def main() -> None:
         elif args.command == "scene": scene(args.images, args.out)
         elif args.command == "plan": print(json.dumps(plan(args.request), indent=2))
         elif args.command == "generate":
-            for output in generate_asset(args.prompt, tuple(args.size), args.ref, args.ref_box, args.slug, args.seed, args.style): print(output)
+            for output in generate_asset(args.prompt, tuple(args.size), args.ref, args.ref_box, args.slug, args.palette_file, args.seed, args.style, args.count): print(output)
+        elif args.command == "generate-single": print(generate_single_asset(args.prompt, tuple(args.size), args.ref, args.slug, args.palette_file, args.ref_box))
         elif args.command == "approve": approve(args.image, args.name)
     except SystemExit:
         raise

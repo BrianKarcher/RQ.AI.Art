@@ -1,0 +1,38 @@
+{
+  "provider": "OpenAI",
+  "model": "gpt-image-2.6-sunburst",
+  "endpoint": "POST /v1/images/edits",
+  "requested_output_count": 1,
+  "finished_utc": "2027-01-01T09:00:33.6624187+00:00",
+  "request": {
+    "prompt": "Create a polished 2D full-body character concept illustration of Mortimer, using the two provided Mortimer sprite sheets as visual references for his identity, face/visor, armor design, and exact color palette. Show him standing upright in a calm, ordinary ready pose, facing three-quarter toward the viewer, with his slim sword held naturally at his side. Keep the helmet’s olive green and muted gold plates, the dark blue faceplate with its bright cyan glowing eye/visor, the deep navy and violet armor, and the silver-blue blade faithful to the references. Preserve Mortimer’s compact proportions and recognizable silhouette while translating the sprite design into clean, detailed hand-painted concept art with crisp shapes and readable material shading. Plain light neutral background, entire character visible, one character only, no action effects, no text, no labels, no watermark. This should read as a finished 2D game character concept sheet, not pixel art, not a 3D render, and not a small sprite.",
+    "size": {
+      "width": 1536,
+      "height": 1024
+    },
+    "quality": "high",
+    "references": [
+      {
+        "path": "References/Mortimer_Unshielded_dive_side.png",
+        "sha256": "2576c43ad74c6e99b98a9d613a0c6dfab2af68155a6c73a3f7f1750a79f31b41",
+        "role": "Mortimer identity, armor, and sword reference"
+      },
+      {
+        "path": "References/Mortimer_Unshielded_Tombstone stun recovery_side.png",
+        "sha256": "63a0f3ac1a81b7dc3428ddf61eafcb92b916756ac0c322037e480764d61a51e7",
+        "role": "Mortimer helmet, face, armor, and color reference"
+      }
+    ]
+  },
+  "response": {
+    "status": "completed",
+    "usage": null,
+    "note": "The generation CLI did not expose a request ID or usage record."
+  },
+  "outputs": [
+    {
+      "path": "asset__raw__openai__01.png",
+      "sha256": "5ac4da155228d2015a3b00e98898691552c4123265a3720222088e07b4aef38f"
+    }
+  ]
+}
